@@ -12,37 +12,49 @@ function clean(text) {
 function xml(text) {
   return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 }
-function columns(str) {
-  return Array.from(str).reduce((n,c)=>n+(/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff01-\uff60\u{1f000}-\u{1ffff}]/u.test(c)?2:1),0);
+const graphemes=new Intl.Segmenter();
+function wrap(text,limit) {
+  const lines=[];
+  let line='',cols=0;
+  for(const {segment} of graphemes.segment(text)){
+    const size=/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff01-\uff60\u{1f000}-\u{3ffff}]/u.test(segment)?2:1;
+    if(segment==='\n'||cols+size>limit){
+      lines.push({line,cols});
+      line='';cols=0;
+      if(segment==='\n')continue;
+    }
+    line+=segment;cols+=size;
+  }
+  lines.push({line,cols});
+  return lines;
 }
 function render({title,script,theme,speed,still=false}) {
   if (script.length>5000 || ![0.5,1,1.5,2].includes(speed) || !Object.hasOwn(themes,theme)) throw Error('Check the theme, speed and 5,000 character limit.');
   title = clean(title).replaceAll('\n',' ').trim() || 'Terminal';
   const content=clean(script).replace(/^\n+|\n+$/g,'');
-  const lines=content.split('\n');
+  const lines=wrap(content,90);
   if (!content.trim()) throw Error('Enter at least one command or line of output.');
-  if (lines.length>24) throw Error('Keep the clip to 24 lines or fewer.');
-  if (columns(title)>44) throw Error('Shorten the window title to 44 columns.');
-  const longest=Math.max(...lines.map(columns));
-  if (longest>90) throw Error('Wrap long lines at 90 columns or fewer.');
+  if (lines.length>24) throw Error('Keep the clip to 24 rows after wrapping at 90 columns.');
+  if (wrap(title,44).length>1) throw Error('Shorten the window title to 44 columns.');
+  const longest=Math.max(...lines.map(row=>row.cols));
   const [a,b,c,bg,prompt,ok,fg]=themes[theme];
   const width=Math.max(820,longest*15+176);
   const height=Math.max(442,220+lines.length*37);
   let clock=0.2;
-  const rows=lines.map(line=>{
+  const rows=lines.map(({line,cols})=>{
     const command=line.startsWith('$ ');
-    const time=command?Math.max(.38,columns(line)*.042):.12;
+    const time=command?Math.max(.38,cols*.042):.12;
     const start=clock;
     clock+=time+(command ? .32 : .19);
-    return {line,command,start,end:start+time};
+    return {line,cols,command,start,end:start+time};
   });
   const length=clock+2.2, pct=time=>(100*time/length).toFixed(3)+'%';
   const seconds=still ? 0 : +(length/speed).toFixed(2);
   let styles='',clips='',text='';
-  rows.forEach(({line,command,start,end},i)=>{
+  rows.forEach(({line,cols,command,start,end},i)=>{
     const y=171+i*37, ink=command?prompt:/^(✓|PASS|OK\b)/.test(line)?ok:fg;
-    const w=Math.max(1,columns(line)*15+4);
-    const easing=command?'steps('+columns(line)+',end)':'linear';
+    const w=Math.max(1,cols*15+4);
+    const easing=command?'steps('+cols+',end)':'linear';
     if(!still) styles+=`@keyframes line${i}{0%,${pct(start)}{transform:scaleX(0)}${pct(end)},100%{transform:scaleX(1)}}#r${i}{animation:line${i} ${seconds}s ${easing} infinite}`;
     clips+=`<clipPath id="c${i}"><rect id="r${i}" y="${y-29}" width="${w}" height="38"/></clipPath>`;
     text+=`<text x="0" y="${y}" fill="${ink}" clip-path="url(#c${i})">${xml(line)}</text>`;

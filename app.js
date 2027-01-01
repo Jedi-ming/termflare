@@ -1,11 +1,14 @@
 'use strict';
 const el=id=>document.getElementById(id);
 let clip,url;
+function makeClip(still){
+  return render({title:el('title').value,script:el('script').value,theme:el('theme').value,speed:Number(el('speed').value)||1,still});
+}
 function refresh(){
   el('status').textContent='';
   if(url) URL.revokeObjectURL(url);
   try {
-    clip=render({title:el('title').value,script:el('script').value,theme:el('theme').value,speed:Number(el('speed').value)||1,still:el('speed').value==='still'});
+    clip=makeClip(el('speed').value==='still');
     const blob=new Blob([clip.svg],{type:'image/svg+xml'});
     url=URL.createObjectURL(blob);
     el('preview').src=url;
@@ -18,7 +21,7 @@ function refresh(){
     el('meta').textContent='';
     el('error').textContent=error.message;
   }
-  el('preview').hidden=el('download').disabled=el('copy').disabled=!clip;
+  el('preview').hidden=el('download').disabled=el('png').disabled=el('copy').disabled=!clip;
 }
 function example(){
   el('title').value='vibegit / local demo';
@@ -27,9 +30,28 @@ function example(){
   el('speed').value=matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'1';
   refresh();
 }
-el('download').onclick=()=>{
+function download(href,name){
   const link=document.createElement('a');
-  link.href=url;link.download='terminal.svg';link.click();
+  link.href=href;link.download=name;link.click();
+}
+el('download').onclick=()=>download(url,'terminal.svg');
+el('png').onclick=async()=>{
+  const image=new Image();
+  const source=URL.createObjectURL(new Blob([makeClip(true).svg],{type:'image/svg+xml'}));
+  try{
+    image.src=source;
+    await image.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=image.naturalWidth*2;
+    canvas.height=image.naturalHeight*2;
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    const png=await new Promise(resolve=>canvas.toBlob(resolve));
+    const href=URL.createObjectURL(png);
+    download(href,'terminal.png');
+    setTimeout(()=>URL.revokeObjectURL(href),30000);
+    el('status').textContent='Full transcript · '+canvas.width+' × '+canvas.height+' px';
+  }catch{el('status').textContent='PNG unavailable. Download the still SVG instead.';}
+  finally{URL.revokeObjectURL(source);}
 };
 el('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(clip.svg);el('status').textContent='SVG copied.';}

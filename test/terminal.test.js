@@ -20,11 +20,23 @@ test('keeps untrusted terminal output inert and XML valid', () => {
 test('bounds the layout, handles wide characters, and rejects empty input', () => {
   assert.throws(()=>render({...base,script:' \n'}));
   assert.throws(()=>render({...base,script:'a\n'.repeat(80)}));
-  assert.throws(()=>render({...base,script:'界'.repeat(100)}));
+  assert.throws(()=>render({...base,script:'界'.repeat(45*24+1)}));
   assert.match(render({...base,script:'$ 你好\r\nOK'}).svg,/你好/);
 });
 test('still mode does not depend on the SVG viewer motion setting',()=>{
  const clip=render({...base,still:true});
  assert.equal(clip.seconds,0);
  assert.doesNotMatch(clip.svg,/@keyframes/);
+});
+test('wraps a long log without losing CJK text or changing the accessible transcript',()=>{
+  const line='a'.repeat(89)+'中文 <ok>';
+  const {svg}=render({...base,script:line,still:true});
+  assert.match(svg,/<desc>a{89}中文 &lt;ok&gt;<\/desc>/);
+  assert.match(svg,/>a{89}<\/text><text [^>]+>中文 &lt;ok&gt;<\/text>/);
+  assert.throws(()=>render({...base,script:'a'.repeat(90*24+1)}),/24/);
+});
+test('keeps a combined accent and a joined emoji together when wrapping',()=>{
+  const line='a'.repeat(89)+'e\u0301👩‍💻';
+  const {svg}=render({...base,script:line});
+  assert.match(svg,/>a{89}e\u0301<\/text><text [^>]+>👩‍💻<\/text>/);
 });
