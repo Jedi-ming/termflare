@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data: 'self'; base-uri 'none'; form-action 'none'">
+<title>TermFlare · Make an animated terminal SVG</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#f35529"/><path d="M9 11l7 7-7 7m10-1h8" stroke="white" stroke-width="3.5" fill="none"/></svg>TermFlare</strong><a href="https://github.com/Jedi-ming/termflare">GitHub ↗</a></header>
+<main>
+<div class="intro"><h1>Give your CLI a <em>play button.</em></h1><p>Paste terminal text. Export a looping SVG for your README.</p></div>
+<div class="grid">
+<section class="editor"><div class="row"><h2>Script</h2><button id="reset">Load example</button></div>
+<label for="title">Window title</label><input id="title" maxlength="44" spellcheck="false">
+<label for="script">Terminal text</label>
+<textarea id="script" rows="9" maxlength="5000" autocapitalize="off" spellcheck="false" aria-describedby="hint"></textarea>
+<p id="hint">Start commands with <code>$ </code> and success lines with <code>✓</code>. Nothing you type runs here. Remove secrets before sharing.</p>
+<div class="controls"><label>Theme<select id="theme"><option>Ink</option><option>Tide</option><option>Paper</option></select></label><label>Speed<select id="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="still">Still</option></select></label></div>
+</section>
+<section class="preview"><div class="row"><h2>Preview</h2><button id="replay">↻ Replay</button></div>
+<div id="stage"><img id="preview" alt="Animated terminal preview"><p role="alert" id="error"></p></div>
+<div class="row info"><span id="meta"></span><span id="mode">SVG · Infinite loop</span></div>
+<div class="buttons"><button id="copy">Copy SVG</button><button class="primary" id="download">Download SVG ↓</button></div>
+<p role="status" id="status"></p></section>
+</div>
+<section class="guide"><h2>Put it in your README</h2><code>![Terminal demo](terminal.svg)</code><p>Commit the downloaded file next to your README. Select Still to export the full transcript without animation.</p></section>
+</main></body></html>

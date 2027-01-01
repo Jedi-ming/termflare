@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="442" viewBox="0 0 820 442" role="img" aria-labelledby="name description">
+<title id="name">vibegit / local demo</title><desc>$ npm run demo
+✓ Created a temporary Git repo
+$ vg checkpoint create --local
+✓ Saved two files
+$ vg rewind ce5d5d77
+✓ Restored hello-world</desc>
+<defs>
+<linearGradient id="base" x2="1" y2=".8"><stop stop-color="#ffb755"/><stop offset=".53" stop-color="#fa604e"/><stop offset="1" stop-color="#391a4f"/></linearGradient>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="white" opacity=".24"/></pattern>
+<clipPath id="c0"><rect id="r0" y="142" width="214" height="38"/></clipPath><clipPath id="c1"><rect id="r1" y="179" width="454" height="38"/></clipPath><clipPath id="c2"><rect id="r2" y="216" width="454" height="38"/></clipPath><clipPath id="c3"><rect id="r3" y="253" width="259" height="38"/></clipPath><clipPath id="c4"><rect id="r4" y="290" width="304" height="38"/></clipPath><clipPath id="c5"><rect id="r5" y="327" width="334" height="38"/></clipPath></defs><style>@keyframes line0{0%,2.866%{transform:scaleX(0)}11.293%,100%{transform:scaleX(1)}}#r0{animation:line0 6.98s steps(14,end) infinite}@keyframes line1{0%,15.878%{transform:scaleX(0)}17.598%,100%{transform:scaleX(1)}}#r1{animation:line1 6.98s linear infinite}@keyframes line2{0%,20.321%{transform:scaleX(0)}38.378%,100%{transform:scaleX(1)}}#r2{animation:line2 6.98s steps(30,end) infinite}@keyframes line3{0%,42.964%{transform:scaleX(0)}44.683%,100%{transform:scaleX(1)}}#r3{animation:line3 6.98s linear infinite}@keyframes line4{0%,47.406%{transform:scaleX(0)}59.444%,100%{transform:scaleX(1)}}#r4{animation:line4 6.98s steps(20,end) infinite}@keyframes line5{0%,64.030%{transform:scaleX(0)}65.749%,100%{transform:scaleX(1)}}#r5{animation:line5 6.98s linear infinite}@media(prefers-reduced-motion:reduce){clipPath rect{animation:none!important}}</style>
+<rect width="100%" height="100%" rx="20" fill="url(#base)"/><rect width="100%" height="100%" rx="20" fill="url(#dots)"/>
+<rect x="48" y="61" width="724" height="346" rx="18" opacity=".17"/>
+<rect x="48" y="48" width="724" height="346" rx="18" fill="#171720"/>
+<path d="M48 116H772" stroke="#f8f4ef" opacity=".13"/>
+<circle cx="81" cy="82" r="7" fill="#ff7065"/><circle cx="105" cy="82" r="7" fill="#ffbd56"/><circle cx="129" cy="82" r="7" fill="#60d696"/>
+<text x="50%" y="89" fill="#f8f4ef" opacity=".82" text-anchor="middle" font-family="monospace" font-size="18">vibegit / local demo</text>
+<g transform="translate(80 0)" font-family="Menlo,Consolas,monospace" font-size="23" xml:space="preserve"><text x="0" y="171" fill="#ffb168" clip-path="url(#c0)">$ npm run demo</text><text x="0" y="208" fill="#97ebbf" clip-path="url(#c1)">✓ Created a temporary Git repo</text><text x="0" y="245" fill="#ffb168" clip-path="url(#c2)">$ vg checkpoint create --local</text><text x="0" y="282" fill="#97ebbf" clip-path="url(#c3)">✓ Saved two files</text><text x="0" y="319" fill="#ffb168" clip-path="url(#c4)">$ vg rewind ce5d5d77</text><text x="0" y="356" fill="#97ebbf" clip-path="url(#c5)">✓ Restored hello-world</text></g></svg>
